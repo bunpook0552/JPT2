@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taipei Trip 2026: The Complete Itinerary (Local Edition)</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;800&display=swap');
+
+    /* --- Global Styles --- */
+    :root { --nav-height: 60px; }
+    body { font-family: 'Sarabun', sans-serif; background-color: #e2e8f0; color: #334155; margin: 0; padding-top: calc(var(--nav-height) + 20px); }
+    
+    /* --- Sticky Navigation --- */
+    .sticky-nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 0 10px; overflow-x: auto; }
+    .nav-btn { text-decoration: none; color: #475569; font-weight: 700; padding: 8px 20px; border-radius: 50px; margin: 0 5px; transition: all 0.2s; white-space: nowrap; font-size: 0.95em; border: 2px solid transparent; }
+    .nav-btn:hover { background-color: #f1f5f9; color: #0f172a; }
+    .nav-btn.active-day1 { color: #2563eb; background-color: #eff6ff; border-color: #bfdbfe; }
+    .nav-btn.active-day2 { color: #d97706; background-color: #fffbeb; border-color: #fde68a; }
+    .nav-btn.active-day3 { color: #059669; background-color: #ecfdf5; border-color: #a7f3d0; }
+    .nav-btn.active-day4 { color: #475569; background-color: #f1f5f9; border-color: #cbd5e1; }
+
+    /* --- Day Containers --- */
+    .day-wrapper { max-width: 900px; margin: 0 auto 40px auto; background-color: white; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15); overflow: hidden; scroll-margin-top: calc(var(--nav-height) + 20px); }
+
+    /* --- MAP & HOURS STYLES --- */
+    .map-link { display: inline-flex; align-items: center; text-decoration: none; background-color: #f1f5f9; color: #2563eb; font-size: 0.75em; padding: 2px 8px; border-radius: 12px; border: 1px solid #cbd5e1; margin-left: 8px; font-weight: 600; transition: all 0.2s; vertical-align: middle; white-space: nowrap; }
+    .map-link:hover { background-color: #2563eb; color: white; border-color: #2563eb; }
+    .hours-tag { display: inline-block; font-size: 0.8em; color: #64748b; background-color: #f8fafc; padding: 2px 6px; border-radius: 4px; margin-left: 5px; border: 1px dashed #cbd5e1; }
+    .embed-map-container { width: 100%; height: 250px; border-radius: 12px; overflow: hidden; margin-top: 15px; margin-bottom: 20px; border: 1px solid #e2e8f0; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); }
+    iframe { width: 100%; height: 100%; border: 0; }
+
+    /* --- LOCAL GEM BOX (Existing) --- */
+    .local-gem-box {
+        background-color: #ecfdf5; /* สีเขียวอ่อน */
+        border: 2px dashed #059669;
+        border-radius: 12px;
+        padding: 15px;
+        margin: 20px 0;
+        position: relative;
+    }
+    .local-gem-title {
+        font-weight: 800; color: #047857; display: flex; align-items: center; margin-bottom: 10px; font-size: 1.1em;
+    }
+    .local-gem-badge {
+        background-color: #059669; color: white; font-size: 0.7em; padding: 2px 8px; border-radius: 4px; margin-right: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .local-list { list-style: none; padding: 0; margin: 0; }
+    .local-list li { margin-bottom: 8px; padding-left: 20px; position: relative; color: #064e3b; font-size: 0.95em; }
+    .local-list li::before { content: '★'; position: absolute; left: 0; color: #059669; }
+
+    /* --- NEW STYLE: VINTAGE VIBES (For new additions) --- */
+    .vintage-box {
+        background-color: #fff7ed; /* สีส้มครีม */
+        border: 2px solid #fdba74;
+        border-radius: 12px;
+        padding: 15px;
+        margin: 15px 0;
+    }
+    .vintage-title {
+        font-weight: 800; color: #9a3412; display: flex; align-items: center; margin-bottom: 10px; font-size: 1.1em;
+    }
+    .vintage-badge {
+        background-color: #f97316; color: white; font-size: 0.7em; padding: 2px 8px; border-radius: 4px; margin-right: 10px;
+    }
+    .vintage-list li::before { content: '☕'; position: absolute; left: 0; color: #c2410c; }
+    
+    /* --- DAY 1 STYLES --- */
+    .day1-header { text-align: center; background: linear-gradient(135deg, #2563eb 30%, #db2777 100%); color: white; padding: 40px 20px; position: relative; }
+    .day1-header h1 { margin: 0; font-weight: 800; letter-spacing: 1px; font-size: 2.2em; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+    .day1-header h2 { margin: 10px 0 0 0; font-weight: 600; font-size: 1.4em; }
+    .day1-info { display: flex; justify-content: center; gap: 20px; margin-top: 25px; font-weight: 600; font-size: 1.1em; }
+    .day1-content { padding: 30px; background-color: #f8fafc; }
+    .d1-journey-section { background-color: #eff6ff; border-radius: 18px; border: 3px solid #2563eb; overflow: hidden; margin-bottom: 5px; }
+    .d1-header-blue { background: linear-gradient(90deg, #2563eb, #1d4ed8); color: white; padding: 15px 25px; display: flex; align-items: center; }
+    .d1-timeline-container { padding: 25px; }
+    .d1-timeline-step { display: flex; margin-bottom: 20px; position: relative; }
+    .d1-timeline-icon { flex: 0 0 50px; height: 50px; background-color: #2563eb; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5em; z-index: 2; box-shadow: 0 2px 5px rgba(37, 99, 235, 0.3); }
+    .d1-timeline-content { margin-left: 20px; flex: 1; background-color: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 4px solid #2563eb; }
+    .d1-timeline-time { font-weight: 800; color: #2563eb; font-size: 1.1em; }
+    .d1-timeline-location { font-weight: 700; margin: 5px 0; color: #1e293b; }
+    .d1-timeline-desc { color: #64748b; font-size: 0.95em; }
+    .d1-timeline-connector { text-align: center; color: #2563eb; font-size: 1.5em; margin: -10px 0 10px 25px; }
+    .d1-ximen-section { background-color: #fdf2f8; border-radius: 18px; border: 3px solid #db2777; overflow: hidden; }
+    .d1-header-pink { background: linear-gradient(90deg, #db2777, #be185d); color: white; padding: 15px 25px; }
+    .d1-ximen-content { padding: 25px; }
+    .d1-sub-section { margin-bottom: 30px; background-color: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
+    .d1-sub-title { font-weight: 800; color: #be185d; font-size: 1.3em; margin-bottom: 15px; display: flex; align-items: center; border-bottom: 2px solid #fbcfe8; padding-bottom: 10px; }
+    .d1-food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 30px; }
+    .d1-list { list-style-type: none; padding-left: 0; margin: 0; }
+    .d1-list li { margin-bottom: 12px; padding-left: 30px; position: relative; line-height: 1.5; color: #334155; }
+    .d1-list li strong { color: #0f172a; font-weight: 700; font-size: 1.05em;}
+    .d1-list-food li::before { content: '🍜'; position: absolute; left: 0; top: 2px; color: #db2777; }
+    .d1-list-shop li::before { content: '🛒'; position: absolute; left: 0; top: 2px; color: #db2777; }
+    .d1-list-fashion li::before { content: '👟'; position: absolute; left: 0; top: 2px; color: #db2777; }
+    .d1-shop-category { font-weight: 700; color: #db2777; margin-top: 15px; margin-bottom: 8px; display: block; }
+    .d1-note-box { background-color: #f1f5f9; padding: 10px; border-radius: 8px; font-size: 0.9em; color: #64748b; margin-top: 15px; font-style: italic; border-left: 4px solid #cbd5e1;}
+
+    /* --- DAY 2 STYLES --- */
+    .day2-header { text-align: center; background: linear-gradient(90deg, #22c55e, #a855f7, #f97316, #0ea5e9, #ef4444); color: white; padding: 40px 20px; position: relative; }
+    .day2-header::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.2); }
+    .day2-header-content { position: relative; z-index: 2; }
+    .day2-header h1 { margin: 0; font-weight: 800; letter-spacing: 1px; font-size: 2.2em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    .day2-header h2 { margin: 10px 0 0 0; font-weight: 600; font-size: 1.4em; }
+    .day2-info { display: flex; justify-content: center; gap: 25px; margin-top: 25px; font-weight: 600; font-size: 1.1em; }
+    .day2-content { padding: 30px; background-color: #f8fafc; }
+    .d2-card { border-radius: 18px; box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.08); background-color: white; margin-bottom: 5px; overflow: hidden; border: 3px solid transparent; }
+    .d2-card-header { padding: 15px 25px; display: flex; align-items: center; }
+    .d2-card-header h3 { margin: 0; font-weight: 800; font-size: 1.5em; display: flex; align-items: center; color: white;}
+    .d2-number-badge { background-color: white; color: #333; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-weight: 900; font-size: 1.2em; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .d2-location-tag { font-size: 0.9em; opacity: 0.9; margin-left: 10px; font-weight: 400;}
+    .d2-card-content { padding: 25px; }
+    .d2-section-title { font-weight: 700; color: #475569; display: flex; align-items: center; margin-bottom: 12px; font-size: 1.15em; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .d2-list { list-style-type: none; padding-left: 0; margin: 0 0 20px 0; }
+    .d2-list li { margin-bottom: 10px; padding-left: 35px; position: relative; line-height: 1.5; color: #334155; }
+    .d2-list li strong { color: #0f172a; font-weight: 700; }
+    .d2-list-food li::before { content: '🥢'; position: absolute; left: 0; top: 2px; }
+    .d2-list-activity li::before { content: '📍'; position: absolute; left: 0; top: 2px; color: #ef4444;}
+    .d2-list-photo li::before { content: '📸'; position: absolute; left: 0; top: 2px; }
+    .d2-list-shop li::before { content: '🛒'; position: absolute; left: 0; top: 2px; }
+    .d2-list-cafe li::before { content: '☕'; position: absolute; left: 0; top: 2px; }
+    .d2-theme-west .d2-card-header { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .d2-theme-west.d2-card { border-color: #22c55e; background-color: #f0fdf4; }
+    .d2-theme-purple .d2-card-header { background: linear-gradient(135deg, #a855f7, #9333ea); }
+    .d2-theme-purple.d2-card { border-color: #a855f7; background-color: #f3e8ff; }
+    .d2-theme-north .d2-card-header { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .d2-theme-north.d2-card { border-color: #f97316; background-color: #fff7ed; }
+    .d2-theme-center .d2-card-header { background: linear-gradient(135deg, #10b981, #059669); }
+    .d2-theme-center.d2-card { border-color: #10b981; background-color: #ecfdf5; }
+    .d2-theme-east .d2-card-header { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+    .d2-theme-east.d2-card { border-color: #0ea5e9; background-color: #f0f9ff; }
+    .d2-theme-night .d2-card-header { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .d2-theme-night.d2-card { border-color: #ef4444; background-color: #fef2f2; }
+
+    /* --- DAY 3 STYLES --- */
+    .day3-header { text-align: center; background: linear-gradient(135deg, #0ea5e9 30%, #059669 100%); color: white; padding: 35px 20px; }
+    .day3-header h1 { margin: 0; font-weight: 800; letter-spacing: 1px; font-size: 1.8em; }
+    .day3-header h2 { margin: 10px 0 0 0; font-weight: 600; font-size: 1.4em; }
+    .day3-info { display: inline-flex; justify-content: center; gap: 25px; margin-top: 20px; font-weight: 500; font-size: 1.1em; background-color: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 50px; }
+    .day3-content { padding: 30px; }
+    .d3-card { padding: 25px; border-radius: 15px; border: 3px solid; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); position: relative; background-color: white; margin-bottom: 5px; }
+    .d3-card h3 { margin-top: 0; display: flex; align-items: center; font-weight: 800; font-size: 1.4em;}
+    .d3-card h3 .emoji { font-size: 1.4em; margin-right: 12px; }
+    .d3-location-tag { display: inline-block; background-color: rgba(255,255,255,0.7); padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 0.9em; margin-left: 10px; color: #475569;}
+    .d3-highlight-section { margin-bottom: 20px; }
+    .d3-highlight-title { font-weight: 700; color: #475569; display: flex; align-items: center; margin-bottom: 10px; font-size: 1.1em; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;}
+    .d3-list { list-style-type: none; padding-left: 0; margin: 0; }
+    .d3-list li { margin-bottom: 10px; padding-left: 30px; position: relative; line-height: 1.5; }
+    .d3-list-food li:before { content: '🥢'; position: absolute; left: 0; top: 2px; font-size: 1.1em; }
+    .d3-list-photo li:before { content: '📸'; position: absolute; left: 0; top: 2px; font-size: 1.1em; }
+    .d3-list-transport li:before { content: '🚆'; position: absolute; left: 0; top: 2px; font-size: 1.1em; }
+    .d3-card-sea { border-color: #0ea5e9; background-color: #f0f9ff; }
+    .d3-card-sea h3 { color: #0284c7; }
+    .d3-card-mountain { border-color: #dc2626; background-color: #fef2f2; }
+    .d3-card-mountain h3 { color: #b91c1c; }
+    .d3-card-mission { border-color: #8b5cf6; background-color: #f5f3ff; }
+    .d3-card-mission h3 { color: #7c3aed; }
+    .d3-mission-container { display: flex; gap: 15px; margin-top: 15px; }
+    .d3-plan-box { flex: 1; padding: 20px; border-radius: 12px; border: 2px solid; }
+    .d3-plan-a { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+    .d3-plan-b { background-color: #ffedd5; border-color: #f97316; color: #9a3412; }
+
+    /* --- DAY 4 STYLES --- */
+    .day4-header { text-align: center; background: linear-gradient(135deg, #64748b 30%, #3b82f6 100%); color: white; padding: 35px 20px; }
+    .day4-header h1 { margin: 0; font-weight: 800; letter-spacing: 1px; font-size: 1.8em; }
+    .day4-header h2 { margin: 10px 0 0 0; font-weight: 600; font-size: 1.4em; }
+    .day4-info { display: inline-flex; justify-content: center; gap: 25px; margin-top: 20px; font-weight: 500; font-size: 1.1em; background-color: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 50px; }
+    .day4-content { padding: 30px; }
+    .d4-card { padding: 25px; border-radius: 15px; border-left: 6px solid; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); background-color: white; margin-bottom: 5px; }
+    .d4-card h3 { margin-top: 0; display: flex; align-items: center; font-weight: 800; font-size: 1.4em;}
+    .d4-card h3 .emoji { font-size: 1.4em; margin-right: 12px; }
+    .d4-location-tag { display: block; color: #64748b; font-weight: 600; font-size: 0.95em; margin-bottom: 15px; margin-left: 40px;}
+    .d4-card-intro { margin-bottom: 15px; font-style: italic; color: #475569; }
+    .d4-list { list-style-type: none; padding-left: 0; margin: 0; }
+    .d4-list li { margin-bottom: 12px; padding-left: 35px; position: relative; line-height: 1.5; }
+    .d4-list li strong { color: #1e293b; }
+    .d4-list-food li:before { content: '🥣'; position: absolute; left: 0; top: 2px; font-size: 1.2em; }
+    .d4-list-shop li:before { content: '🛒'; position: absolute; left: 0; top: 2px; font-size: 1.2em; }
+    .d4-timeline-item { display: flex; align-items: flex-start; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #cbd5e1; }
+    .d4-timeline-item:last-child { border-bottom: none; margin-bottom: 0; }
+    .d4-timeline-time { flex: 0 0 100px; font-weight: 800; color: #0ea5e9; font-size: 1.1em; }
+    .d4-timeline-content { flex: 1; }
+    .d4-timeline-title { font-weight: 700; margin-bottom: 5px; color: #1e293b; }
+    .d4-highlight-note { background-color: #fef9c3; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: #854d0e; font-weight: bold; margin-left: 5px; }
+    .d4-card-food { border-color: #64748b; background-color: #f8fafc; }
+    .d4-card-food h3 { color: #334155; }
+    .d4-card-shop { border-color: #db2777; background-color: #fdf2f8; }
+    .d4-card-shop h3 { color: #be185d; }
+    .d4-card-depart { border-color: #3b82f6; background-color: #eff6ff; }
+    .d4-card-depart h3 { color: #1d4ed8; }
+
+    /* Common Utility */
+    .path-connector { text-align: center; padding: 20px 0; color: #94a3b8; font-weight: 600; display: flex; flex-direction: column; align-items: center; }
+    .path-line { height: 30px; width: 4px; background-color: #cbd5e1; margin-bottom: 8px; border-radius: 2px; }
+    .path-arrow-box { background-color: #e2e8f0; padding: 5px 15px; border-radius: 20px; display: flex; align-items: center; gap: 5px; font-size: 0.9em; }
+    .path-arrow { font-size: 1.5em; color: #64748b; }
+    .info-badge { background-color: rgba(255,255,255,0.25); padding: 8px 15px; border-radius: 50px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.4); }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+        .day1-info, .day2-info, .day3-info, .day4-info { flex-direction: column; gap: 10px; text-align: center; border-radius: 15px; }
+        .d1-timeline-step { flex-direction: column; }
+        .d1-timeline-connector { transform: rotate(90deg); margin: 5px 0 15px 25px; }
+        .d1-food-grid { grid-template-columns: 1fr; }
+        .d3-mission-container { flex-direction: column; }
+        .d4-timeline-item { flex-direction: column; }
+        .d4-timeline-time { margin-bottom: 5px; }
+        .sticky-nav { justify-content: flex-start; }
+    }
+</style>
+</head>
+<body>
+
+<nav class="sticky-nav">
+    <a href="#day1" class="nav-btn active-day1">Day 1: Arrival</a>
+    <a href="#day2" class="nav-btn active-day2">Day 2: The Loop</a>
+    <a href="#day3" class="nav-btn active-day3">Day 3: Jiufen</a>
+    <a href="#day4" class="nav-btn active-day4">Day 4: Departure</a>
+</nav>
+
+<div id="day1" class="day-wrapper">
+    <div class="day1-header">
+        <h1>🇹🇼 TAIPEI TRIP 2026: DAY 1</h1>
+        <h2>🛬 Arrival & West Side (เดินทางถึง & ฝั่งตะวันตก)</h2>
+        <div class="day1-info">
+            <span class="info-badge">🗓️ Date: 30 มกราคม 2026</span>
+        </div>
+    </div>
+
+    <div class="day1-content">
+        <div class="d1-journey-section">
+            <div class="d1-header-blue">
+                <h3><span style="margin-right: 10px;">✈️</span> THE JOURNEY (เส้นทางการเดินทาง)</h3>
+            </div>
+            <div class="d1-timeline-container">
+                <div class="d1-timeline-step">
+                    <div class="d1-timeline-icon">🛫</div>
+                    <div class="d1-timeline-content">
+                        <span class="d1-timeline-time">10:55 น.</span>
+                        <div class="d1-timeline-location">Suvarnabhumi Airport <a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport" target="_blank" class="map-link">📍 แผนที่</a></div>
+                        <div class="d1-timeline-desc">Flight Departure (ออกเดินทาง)</div>
+                    </div>
+                </div>
+                <div class="d1-timeline-connector">⬇️</div>
+                <div class="d1-timeline-step">
+                    <div class="d1-timeline-icon">🛬</div>
+                    <div class="d1-timeline-content">
+                        <span class="d1-timeline-time">15:25 น.</span>
+                        <div class="d1-timeline-location">Taoyuan International Airport <a href="https://www.google.com/maps/search/?api=1&query=Taoyuan+International+Airport" target="_blank" class="map-link">📍 แผนที่</a></div>
+                        <div class="d1-timeline-desc">ผ่าน ตม. & รับกระเป๋า</div>
+                    </div>
+                </div>
+                <div class="d1-timeline-connector">⬇️</div>
+                <div class="d1-timeline-step">
+                    <div class="d1-timeline-icon">🚆</div>
+                    <div class="d1-timeline-content">
+                        <span class="d1-timeline-time">Airport Express Train</span>
+                        <div class="d1-timeline-location">เข้าสู่ตัวเมือง</div>
+                        <div class="d1-timeline-desc">นั่งรถไฟสายสีม่วงจาก Airport มุ่งหน้าสู่ Main Station</div>
+                    </div>
+                </div>
+                <div class="d1-timeline-connector">⬇️</div>
+                <div class="d1-timeline-step">
+                    <div class="d1-timeline-icon">🏨</div>
+                    <div class="d1-timeline-content">
+                        <span class="d1-timeline-time">Check-in</span>
+                        <div class="d1-timeline-location">Mayer Inn Hotel <a href="https://www.google.com/maps/search/?api=1&query=Mayer+Inn+Taipei" target="_blank" class="map-link">📍 แผนที่</a></div>
+                        <div class="d1-timeline-desc">เก็บกระเป๋า พักผ่อนชั่วคราว เตรียมตัวลุย!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-arrow-box">⬇️ เตรียมตัวลุยย่านฮิตยามค่ำคืน... ⬇️</div>
+        </div>
+
+        <div class="d1-ximen-section">
+            <div class="d1-header-pink">
+                <h3><span style="margin-right: 10px;">🌆</span> DESTINATION: XIMENDING (ซีเหมินติง) <span style="font-size: 0.7em; opacity: 0.9; margin-left: 10px;">📍 Wanhua District</span></h3>
+            </div>
+            
+            <div class="embed-map-container">
+                <iframe src="https://maps.google.com/maps?q=Ximending+Taipei&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+
+            <div class="d1-ximen-content">
+                
+                <div class="vintage-box" style="margin-top: 0;">
+                    <div class="vintage-title"><span class="vintage-badge">VINTAGE CAFE</span> จิบกาแฟร้านคลาสสิก (Coffee Stop)</div>
+                    <ul class="local-list vintage-list">
+                        <li><strong>Bee Dao Café (Fong Da Coffee):</strong> ร้านกาแฟเก่าแก่ 60+ ปี บรรยากาศวินเทจแท้ๆ แวะจิบกาแฟหรือซื้อคุกกี้ <a href="https://www.google.com/maps/search/Fong+Da+Coffee+Taipei" target="_blank" class="map-link">📍 กดดูแผนที่</a></li>
+                        <li><strong>Shang Shang Coffee (上上咖啡):</strong> ร้านกาแฟคลาสสิกใกล้อนุสรณ์สถานเจียงไคเช็ค เป็นที่นิยมของคนทำงานท้องถิ่น <a href="https://www.google.com/maps/search/Shang+Shang+Coffee+Taipei" target="_blank" class="map-link">📍 กดดูแผนที่</a></li>
+                    </ul>
+                </div>
+                <div class="d1-sub-section">
+                    <div class="d1-sub-title"><span class="emoji">🍜</span> FOOD ADVENTURE CHECKLIST (ตะลุยกิน)</div>
+                    <ul class="d1-list d1-list-food d1-food-grid">
+                        <li><strong>Ay-Chung Flour-Rice Noodle:</strong> บะหมี่อาจง <span class="hours-tag">🕒 08:30 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Ay-Chung+Flour-Rice+Noodle" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Tian Tian Li (天天利):</strong> ข้าวหน้าหมูพะโล้ <span class="hours-tag">🕒 10:00 - 22:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Tian+Tian+Li+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Xing Fu Tang:</strong> ชานมไข่มุก <span class="hours-tag">🕒 10:00 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Xing+Fu+Tang+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Three Brothers Tofu Pudding:</strong> โทฟุพุดดิ้ง <span class="hours-tag">🕒 11:00 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Three+Brothers+Tofu+Pudding" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Prince Cheese Potato:</strong> มันบดชีสราดเยิ้ม <span class="hours-tag">🕒 13:00 - 00:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Prince+Cheese+Potato+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Chengdu Starfruit Ice:</strong> น้ำมะเฟืองโบราณ <span class="hours-tag">🕒 12:00 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Chengdu+Starfruit+Ice" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Yizhong Tofu Pudding:</strong> โทฟุหวานน้อย <span class="hours-tag">🕒 12:00 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Yizhong+Tofu+Pudding+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Bafang Dumpling:</strong> เกี๊ยวซ่า <span class="hours-tag">🕒 10:30 - 21:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Bafang+Dumpling+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Thank You Squid Stew:</strong> ร้านซุปปลาหมึก <span class="hours-tag">🕒 10:00 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Thank+You+Squid+Stew" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Lao Tien Lu (老天祿滷味):</strong> พะโล้เย็น <span class="hours-tag">🕒 09:30 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Lao+Tien+Lu+Braised+Foods" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Snow King Ice Cream:</strong> ไอติม 73 รส <span class="hours-tag">🕒 12:00 - 20:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Snow+King+Ice+Cream" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Taiwan Salted Chicken:</strong> ร้านไก่ทอดเก่าแก่ <span class="hours-tag">🕒 12:00 - 00:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Shi+Yun+Fried+Chicken+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Cheng Wei Zhen:</strong> หมี่อี๊และของลวก <span class="hours-tag">🕒 09:30 - 03:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Cheng+Wei+Zhen+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    </ul>
+
+                    <div class="local-gem-box">
+                        <div class="local-gem-title"><span class="local-gem-badge">LOCAL SECRET</span> ร้านลับฉบับคนพื้นที่ (Alternative Option)</div>
+                        <ul class="local-list">
+                            <li><strong>Lao Wang Ji Beef Noodles (老王記牛肉麵):</strong> ร้านก๋วยเตี๋ยวเนื้อในตำนาน "ไม่มีป้ายหน้าร้าน" น้ำซุปเข้มข้น คนพื้นที่ต่อคิวเยอะมาก <a href="https://www.google.com/maps/search/?api=1&query=Lao+Wang+Ji+Beef+Noodles" target="_blank" style="text-decoration:none;">📍 กดดูแผนที่</a></li>
+                            <li><strong>Wan Nian B1 Food Court (萬年商業大樓):</strong> ลงไปชั้นใต้ดินตึก Wan Nian มีร้าน "Lao Shandong" (มิชลิน) และร้านเทมปุระที่คนไทยไม่ค่อยรู้ <a href="https://www.google.com/maps/search/?api=1&query=Wan+Nian+Building+Taipei" target="_blank" style="text-decoration:none;">📍 กดดูแผนที่</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="d1-sub-section">
+                    <div class="d1-sub-title"><span class="emoji">🛍️</span> SHOPPING SPREE (ช้อปปิ้ง & ของฝาก)</div>
+                    <span class="d1-shop-category">💄 Cosmetics & Drugstores:</span>
+                    <ul class="d1-list d1-list-shop">
+                        <li><strong>S3 Beauty (小三美日):</strong> คสอ. ราคาถูก <span class="hours-tag">🕒 12:00 - 22:30</span> <a href="https://www.google.com/maps/search/?api=1&query=S3+Beauty+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Watsons (屈臣氏):</strong> สาขาใหญ่ (24 ชม.) <span class="hours-tag">🕒 24 Hours</span> <a href="https://www.google.com/maps/search/?api=1&query=Watsons+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>POYA (寶雅):</strong> ร้านขายของใช้/คสอ. <span class="hours-tag">🕒 10:00 - 22:30</span> <a href="https://www.google.com/maps/search/?api=1&query=POYA+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    </ul>
+                    <span class="d1-shop-category">🛒 Supermarkets & Marts:</span>
+                    <ul class="d1-list d1-list-shop">
+                        <li><strong>Simple Mart:</strong> ซูเปอร์เล็กๆ <span class="hours-tag">🕒 07:30 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Simple+Mart+Wanhua" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>PX Mart (全聯):</strong> ซูเปอร์มาร์เก็ต <span class="hours-tag">🕒 08:00 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=PX+Mart+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>Don Don Donki:</strong> ห้างญี่ปุ่น <span class="hours-tag">🕒 24 Hours</span> <a href="https://www.google.com/maps/search/?api=1&query=DON+DON+DONKI+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    </ul>
+                    <span class="d1-shop-category">🧸 Toys & Hobbies:</span>
+                    <ul class="d1-list d1-list-shop">
+                        <li><strong>Wannian Commercial Building:</strong> ห้างเก่าแก่ ซื้อรองเท้า ของเล่น <span class="hours-tag">🕒 11:30 - 21:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Wan+Nian+Building" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>POP MART:</strong> สวรรค์ของคนรัก Art Toy <span class="hours-tag">🕒 11:00 - 22:30</span> <a href="https://www.google.com/maps/search/?api=1&query=POP+MART+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    </ul>
+                </div>
+                <div class="d1-sub-section">
+                    <div class="d1-sub-title"><span class="emoji">👟</span> LOCAL FASHION (แฟชั่นไต้หวันราคาถูก)</div>
+                    <ul class="d1-list d1-list-fashion">
+                        <li><strong>Fu Fa Shoes (富發牌):</strong> รองเท้าผ้าใบแฮนด์เมด <span class="hours-tag">🕒 12:00 - 22:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Fu+Fa+Shoes+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>NET (Clothing):</strong> แบรนด์เสื้อผ้าแห่งชาติ <span class="hours-tag">🕒 11:00 - 22:30</span> <a href="https://www.google.com/maps/search/?api=1&query=NET+Clothing+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                        <li><strong>50% Fifty Percent:</strong> เสื้อผ้าวัยรุ่น <span class="hours-tag">🕒 12:00 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=50%25+Fifty+Percent+Ximending" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="day2" class="day-wrapper">
+    <div class="day2-header">
+        <div class="day2-header-content">
+            <h1>🇹🇼 TAIPEI TRIP 2026: DAY 2</h1>
+            <h2>The Ultimate Loop: West ➔ North ➔ East</h2>
+            <div class="day2-info">
+                <span class="info-badge">🗓️ 31 มกราคม 2026</span>
+                <span class="info-badge">🗺️ Route: ตะวันตก สู่เหนือ และตะวันออก</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="day2-content">
+        <div class="d2-card d2-theme-west">
+            <div class="d2-card-header">
+                <h3><span class="d2-number-badge">1</span> START: WEST SIDE (ฝั่งตะวันตก) <span class="d2-location-tag">📍 Wanhua & Longshan Temple</span></h3>
+            </div>
+            
+            <div class="d2-card-content" style="padding-bottom: 0;">
+                <div class="embed-map-container" style="margin-top: 0;">
+                    <iframe src="https://maps.google.com/maps?q=Longshan+Temple+Taipei&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+            </div>
+
+            <div class="d2-card-content">
+                <div class="local-gem-box">
+                    <div class="local-gem-title"><span class="local-gem-badge">LOCAL VIBES</span> ทางเลือกเสริม: บรรยากาศโลคอลแท้ๆ</div>
+                    <ul class="local-list">
+                        <li><strong>Cisheng Temple Food Street (大稻埕慈聖宮):</strong> เปลี่ยนบรรยากาศไปนั่งกิน "ข้าวหมูทอด" หน้าวัดเก่าแก่ ย่าน Dadaocheng (เปิดเช้า-บ่าย 09:00-15:00) <a href="https://www.google.com/maps/search/?api=1&query=Dadaocheng+Cisheng+Temple" target="_blank" style="text-decoration:none;">📍 กดดูแผนที่</a></li>
+                    </ul>
+                </div>
+
+                <div class="d2-section-title"><span class="emoji-icon">🏯</span> กิจกรรมหลัก:</div>
+                <ul class="d2-list d2-list-activity">
+                    <li><strong>Longshan Temple:</strong> ไหว้พระขอพรเช้า <span class="hours-tag">🕒 06:00 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Longshan+Temple" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Bopiliao Historic Block:</strong> เดินเล่นย่านตึกเก่าแก่อิฐแดง บรรยากาศเงียบสงบ (อยู่ติดวัดหลงซาน) <a href="https://www.google.com/maps/search/Bopiliao+Historic+Block" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+                <div class="d2-section-title"><span class="emoji-icon">🥢</span> ตะลุยกินย่านวัดหลงซาน:</div>
+                <ul class="d2-list d2-list-food">
+                    <li><strong>Yuanfang Gua Bao:</strong> เบอร์เกอร์หมู <span class="hours-tag">🕒 11:30 - 20:00 (ปิดจันทร์)</span> <a href="https://www.google.com/maps/search/?api=1&query=Yuanfang+Gua+Bao" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Xiao Nan Zhengji Tofu Pudding:</strong> โทฟุพุดดิ้ง <span class="hours-tag">🕒 09:00 - 20:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Xiao+Nan+Zhengji+Tofu+Pudding" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Yuan Wei Castella Cake:</strong> เค้กไข่ไต้หวัน <span class="hours-tag">🕒 09:00 - 20:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Original+Cake+Longshan+Temple" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Long Du Ice Fruit:</strong> น้ำแข็งไสโบราณ <span class="hours-tag">🕒 11:30 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Long+Du+Ice+Fruit" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Zhouji Meat Porridge:</strong> ข้าวต้มหมูกรอบ <span class="hours-tag">🕒 06:00 - 16:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Zhouji+Meat+Porridge" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Liang Xi Hao:</strong> ซุปปลาหมึก <span class="hours-tag">🕒 10:00 - 23:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Liang+Xi+Hao" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Fuzhou Yuan Zu Pepper Bun:</strong> ซาลาเปาอบโอ่ง <span class="hours-tag">🕒 10:00 - 18:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Hwu+Tung+Pepper+Bun" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Wang's Broth:</strong> ข้าวหมูพะโล้ <span class="hours-tag">🕒 09:00 - 20:00 (ปิดอังคาร)</span> <a href="https://www.google.com/maps/search/?api=1&query=Wang's+Broth" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>180°C Honey Fried Chicken:</strong> ไก่ทอดหมักน้ำผึ้ง <span class="hours-tag">🕒 15:00 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=180+Degree+Fried+Chicken+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+                 <div class="d2-section-title"><span class="emoji-icon">🛒</span> ช้อปปิ้งของใช้:</div>
+                <ul class="d2-list d2-list-shop">
+                    <li><strong>Carrefour (Guilin Branch):</strong> ซูเปอร์มาร์เก็ต <span class="hours-tag">🕒 24 Hours</span> <a href="https://www.google.com/maps/search/?api=1&query=Carrefour+Guilin+Store" target="_blank" class="map-link">📍 แผนที่</a></li>
+                 </ul>
+            </div>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-line"></div>
+            <div class="path-arrow-box">⬇️ เชื่อมต่อสู่ตอนเหนือ ผ่านเส้นทางสายอาร์ต...</div>
+        </div>
+
+        <div class="d2-card d2-theme-purple">
+            <div class="d2-card-header">
+                <h3><span class="d2-number-badge">2</span> NEXT: HIDDEN GEMS <span class="d2-location-tag">📍 Beimen & Main Station</span></h3>
+            </div>
+            <div class="d2-card-content" style="padding-bottom: 0;">
+                <div class="embed-map-container" style="margin-top: 0;">
+                    <iframe src="https://maps.google.com/maps?q=Beimen+Taipei&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+            </div>
+            <div class="d2-card-content">
+                <div class="d2-section-title"><span class="emoji-icon">📸</span> จุดถ่ายรูปและเดินเล่น:</div>
+                <ul class="d2-list d2-list-photo">
+                    <li><strong>Bei Men (North Gate):</strong> ประตูเมืองโบราณ <span class="hours-tag">🕒 24 Hours</span> <a href="https://www.google.com/maps/search/?api=1&query=Beimen+North+Gate+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Taipei Post Office:</strong> ตึกไปรษณีย์ <span class="hours-tag">🕒 08:30 - 21:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Taipei+Post+Office" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>The Red House:</strong> ตึกแดง <span class="hours-tag">🕒 11:00 - 21:30</span> <a href="https://www.google.com/maps/search/?api=1&query=The+Red+House+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Taipei Cinema Park:</strong> ลานกราฟฟิตี้ <span class="hours-tag">🕒 24 Hours</span> <a href="https://www.google.com/maps/search/?api=1&query=Taipei+Cinema+Park" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>MOCA Taipei:</strong> พิพิธภัณฑ์ศิลปะ <span class="hours-tag">🕒 10:00 - 18:00 (ปิดจันทร์)</span> <a href="https://www.google.com/maps/search/?api=1&query=MOCA+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Huayin Street:</strong> ย่านค้าส่ง <span class="hours-tag">🕒 ~10:00 - 20:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Huayin+Street+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Zhongshan Metro Mall:</strong> ทางเดินใต้ดินอาร์ตโซน <span class="hours-tag">🕒 11:00 - 21:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Zhongshan+Metro+Mall" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-line"></div>
+             <div class="path-arrow-box">⬇️ ขยับขึ้นเหนือไปไหว้พระอีกวัด...</div>
+        </div>
+
+        <div class="d2-card d2-theme-north">
+            <div class="d2-card-header">
+                <h3><span class="d2-number-badge">3</span> MOVE: NORTH SIDE <span class="d2-location-tag">📍 Zhongshan & Xingtian Temple</span></h3>
+            </div>
+            <div class="d2-card-content">
+                <div class="embed-map-container">
+                    <iframe src="https://maps.google.com/maps?q=Xingtian+Temple&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+                <div class="d2-section-title"><span class="emoji-icon">🙏</span> กิจกรรมหลัก:</div>
+                <ul class="d2-list d2-list-activity">
+                    <li><strong>Xingtian Temple:</strong> ขอพรต่อที่วัดสิงเทียน <span class="hours-tag">🕒 04:00 - 22:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Xingtian+Temple" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+                <div class="d2-section-title"><span class="emoji-icon">🥢</span> ของกินท้องถิ่น:</div>
+                <ul class="d2-list d2-list-food">
+                    <li><strong>Legendary Flour Rice Noodle:</strong> หมี่เส้นรสเข้มข้น <span class="hours-tag">🕒 08:00 - 17:00 (ปิดอาทิตย์)</span> <a href="https://www.google.com/maps/search/?api=1&query=Legendary+Flour+Rice+Noodle+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Bu Lao Hakka Mochi:</strong> โมจิก้อนยักษ์ <span class="hours-tag">🕒 11:00 - 18:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Bu+Lao+Hakka+Mochi" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Songjiang Self-service Hot Pot:</strong> สุกี้หินโบราณ <span class="hours-tag">🕒 11:00 - 23:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Songjiang+Self-service+Hot+Pot" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+                <div class="vintage-box">
+                    <div class="vintage-title">🌳 Peaceful Option (ทางเลือกสายสงบ)</div>
+                    <ul class="local-list">
+                        <li style="color: #64748b;"><strong>Zhishan Garden (至善園):</strong> สวนจีนโบราณที่เงียบสงบ อยู่ติดพิพิธภัณฑ์กู้กง เหมาะสำหรับคนอยากหนีความวุ่นวาย (ต้องนั่งรถต่อจากย่านนี้)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-line"></div>
+             <div class="path-arrow-box">⬇️ เข้าสู่ใจกลางเมือง พื้นที่สร้างสรรค์...</div>
+        </div>
+
+        <div class="d2-card d2-theme-center">
+             <div class="d2-card-header">
+                <h3><span class="d2-number-badge">4</span> CENTER: CREATIVE HUB <span class="d2-location-tag">📍 Huashan 1914 Creative Park</span></h3>
+            </div>
+            <div class="d2-card-content">
+                <div class="embed-map-container">
+                    <iframe src="https://maps.google.com/maps?q=Huashan+1914+Creative+Park&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+                <div class="d2-section-title"><span class="emoji-icon">🎨</span> กิจกรรมและช้อปปิ้ง:</div>
+                <ul class="d2-list d2-list-activity">
+                    <li><strong>Huashan 1914 Creative Park:</strong> เดินเล่นถ่ายรูป <span class="hours-tag">🕒 24 Hours (Shops 11-21)</span> <a href="https://www.google.com/maps/search/?api=1&query=Huashan+1914+Creative+Park" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Wooderful Life:</strong> ร้านกล่องดนตรีงานไม้ <span class="hours-tag">🕒 11:00 - 21:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Wooderful+Life+Huashan" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Sanhuai Café (三槐堂):</strong> ร้านชีสเค้กโฮมเมดในตำนาน (ต้องจอง) อยู่ย่านนี้ <a href="https://www.google.com/maps/search/Sanhuai+Cafe+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Treasure Hill Artist Village (寶藏巖):</strong> (ทางเลือกไกลออกไปหน่อย) หมู่บ้านศิลปินริมเขา <a href="https://www.google.com/maps/search/Treasure+Hill+Artist+Village" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+                <div class="d2-section-title"><span class="emoji-icon">☕</span> คาเฟ่และร้านอาหาร:</div>
+                <ul class="d2-list d2-list-cafe">
+                    <li><strong>Ba Dong Round Table Brunch:</strong> คาเฟ่ Brunch <span class="hours-tag">🕒 10:00 - 16:30 (ปิดพุธ)</span> <a href="https://www.google.com/maps/search/?api=1&query=Ba+Dong+Round+Table+Brunch" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Simple Kaffa (Flagship):</strong> กาแฟแชมป์โลก <span class="hours-tag">🕒 10:00 - 17:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Simple+Kaffa+Flagship" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Shuang Yue Food:</strong> ซุปไก่ตุ๋นยาจีน <span class="hours-tag">🕒 11:00-14:00, 17:00-20:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Shuang+Yue+Food+Jinan" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="path-connector">
+             <div class="path-line"></div>
+             <div class="path-arrow-box">➡️ มุ่งหน้าสู่ฝั่งตะวันออก ชมตึกสูง...</div>
+        </div>
+
+        <div class="d2-card d2-theme-east">
+             <div class="d2-card-header">
+                <h3><span class="d2-number-badge">5</span> EAST SIDE: MODERN VIEW <span class="d2-location-tag">📍 Xinyi & Taipei 101</span></h3>
+            </div>
+            <div class="d2-card-content">
+                <div class="embed-map-container">
+                    <iframe src="https://maps.google.com/maps?q=Taipei+101&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+                <div class="d2-section-title"><span class="emoji-icon">🏙️</span> กิจกรรมและจุดชมวิว:</div>
+                <ul class="d2-list d2-list-photo">
+                    <li><strong>Si Si Nan Cun:</strong> หมู่บ้านทหารโบราณ <span class="hours-tag">🕒 24 Hours</span> <a href="https://www.google.com/maps/search/?api=1&query=Si+Si+Nan+Cun" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Taipei 101 Mall:</strong> เดินเล่นห้างหรู <span class="hours-tag">🕒 11:00 - 21:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Taipei+101+Mall" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Linjiang St. Night Market:</strong> ตลาดกลางคืน (ทางเลือก) <span class="hours-tag">🕒 18:00 - 00:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Linjiang+Street+Night+Market" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+                <div class="d2-section-title"><span class="emoji-icon">🥯</span> ของกินย่านซิ่นอี้:</div>
+                <ul class="d2-list d2-list-food">
+                    <li><strong>Good Cho’s:</strong> เบเกิลแป้งหนึบ <span class="hours-tag">🕒 11:00 - 18:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Good+Cho's+Xinyi" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>ATT 4 FUN Food Court:</strong> ฟู้ดคอร์ทวิวสวย <span class="hours-tag">🕒 11:00 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=ATT+4+FUN+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Breeze Nan Shan:</strong> แหล่งรวม Deli <span class="hours-tag">🕒 11:00 - 21:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Breeze+Nan+Shan" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Takemura Izakaya:</strong> ร้านกินดื่มญี่ปุ่น <span class="hours-tag">🕒 17:00 - 01:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Takemura+Izakaya" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="path-connector">
+             <div class="path-line"></div>
+             <div class="path-arrow-box">↩️ ปิดท้ายวันด้วยมื้อดึก...</div>
+        </div>
+        
+        <div class="d2-card" style="border: 2px dashed #f97316; background-color: #fff7ed;">
+            <div class="d2-card-header" style="background: none; padding-bottom: 5px;">
+                <h3 style="color: #c2410c;"><span class="emoji-icon">🌅</span> (Optional) SUNSET VIBES: DADAOCHENG</h3>
+            </div>
+            <div class="d2-card-content" style="padding-top: 5px;">
+                <p style="color: #9a3412;">หากยังมีเวลาเหลือช่วงเย็นก่อนไปตลาดกลางคืน แนะนำให้แวะไป:</p>
+                <ul class="d2-list">
+                    <li><strong>Dadaocheng Wharf (大稻埕碼頭):</strong> จุดชมพระอาทิตย์ตกริมแม่น้ำ บรรยากาศดีมาก มีตู้คอนเทนเนอร์ขายอาหาร <a href="https://www.google.com/maps/search/Dadaocheng+Wharf" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="d2-card d2-theme-night">
+            <div class="d2-card-header">
+                <h3><span class="d2-number-badge">6</span> FINISH: NIGHT MARKET <span class="d2-location-tag">📍 Ningxia Night Market</span></h3>
+            </div>
+            <div class="d2-card-content">
+                <div class="embed-map-container">
+                    <iframe src="https://maps.google.com/maps?q=Ningxia+Night+Market&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                </div>
+                <div class="d2-section-title"><span class="emoji-icon">🌟</span> ร้านมิชลินและร้านดัง:</div>
+                <p style="font-size: 0.9em; color: #64748b; margin-bottom: 10px;">🕒 ตลาดเปิด: 17:00 - 01:00 (ร้านส่วนใหญ่)</p>
+                <ul class="d2-list d2-list-food">
+                    <li><strong>Yuan Huan Pien Oyster Omelet:</strong> หอยทอดไต้หวัน <a href="https://www.google.com/maps/search/?api=1&query=Yuan+Huan+Pien+Oyster+Omelet" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Liu Yu Zi:</strong> เผือกทอดไส้ไข่เค็ม <a href="https://www.google.com/maps/search/?api=1&query=Liu+Yu+Zi" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Fang Chia:</strong> ข้าวมันไก่ฉีกไต้หวัน <a href="https://www.google.com/maps/search/?api=1&query=Fang+Chia+Shredded+Chicken+Rice" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><strong>Rong’s Pork Liver:</strong> ซุปตับหมู <a href="https://www.google.com/maps/search/?api=1&query=Rong's+Pork+Liver" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="day3" class="day-wrapper">
+    <div class="day3-header">
+        <h1>🇹🇼 TAIPEI TRIP 2026: DAY 3</h1>
+        <h2>🌊 Mountain & Sea Adventure (ผจญภัยภูเขาและทะเล)</h2>
+        <div class="day3-info">
+            <span>🗓️ 1 กุมภาพันธ์ 2026 (Sunday)</span>
+            <span>📍 Route: Northeast Coast</span>
+        </div>
+    </div>
+
+    <div class="day3-content">
+        
+        <div class="vintage-box" style="margin-top: 0; border-color: #059669; background-color: #ecfdf5;">
+            <div class="vintage-title" style="color: #047857;"><span class="vintage-badge" style="background-color: #059669;">EARLY BIRD</span> ตลาดเช้าท้องถิ่น (ก่อนออกนอกเมือง)</div>
+            <p style="font-size: 0.9em; color: #065f46; margin-bottom: 10px;">🕒 แนะนำให้มาช่วง 07:00 - 09:00 น. ก่อนขึ้นรถไฟไปจีหลง</p>
+            <ul class="local-list vintage-list">
+                <li style="color: #064e3b;"><strong>Shuanglian Morning Market (雙連市場):</strong> ตลาดสดบรรยากาศโลคอลแท้ๆ เดินดูวิถีชีวิตคนไต้หวัน <a href="https://www.google.com/maps/search/Shuanglian+Market" target="_blank" class="map-link">📍 กดดูแผนที่</a></li>
+                <li style="color: #064e3b;"><strong>Must Try:</strong> ข้าวมันไต้หวัน (油飯), ข้าวต้ม, หมั่นโถว และของหวานโบราณ</li>
+            </ul>
+        </div>
+        <div class="d3-card d3-card-sea">
+            <h3><span class="emoji">🚆</span> STOP 1: มุ่งหน้าสู่เมืองท่าจีหลง (Keelung) <span class="d3-location-tag">ช่วงเช้า - บ่าย</span></h3>
+            
+            <div class="embed-map-container">
+                <iframe src="https://maps.google.com/maps?q=Keelung+City&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+
+            <div class="d3-highlight-section">
+                <div class="d3-highlight-title">🌊 การเดินทาง & จุดชมวิว:</div>
+                <ul class="d3-list d3-list-transport">
+                    <li>เริ่มต้นที่ <b>Taipei Main Station</b> นั่งรถไฟ TRA มุ่งหน้าสู่เมือง Keelung</li>
+                    <li>ต่อรถ Taxi/Uber ไปชมวิวที่ <b>Heping Island Park (เกาะเหอผิง)</b> <span class="hours-tag">🕒 08:00 - 18:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Heping+Island+Park" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+            
+            <div class="d3-highlight-section">
+                <div class="d3-highlight-title">🥣 ตะลุยกินตลาดจีหลง (Keelung Night Market):</div>
+                
+                <div class="local-gem-box">
+                    <div class="local-gem-title"><span class="local-gem-badge">LOCAL LUNCH</span> มื้อเที่ยงที่คนพื้นที่แนะนำ (ก่อนเดินตลาดเย็น)</div>
+                    <ul class="local-list">
+                         <li><strong>Ren'ai Market (ชั้น 2):</strong> ตลาดปลาติดแอร์ชั้น 2 สวรรค์ของซาชิมิสดราคาถูกและซูชิ (เปิดถึงเย็น) <a href="https://www.google.com/maps/search/?api=1&query=Keelung+Ren+Ai+Market" target="_blank" style="text-decoration:none;">📍 กดดูแผนที่</a></li>
+                    </ul>
+                </div>
+
+                <p style="font-size: 0.9em; color: #64748b; margin-bottom: 10px;">🕒 ตลาดเปิด: 12:00 - 00:00 (บางร้านเปิดเย็น)</p>
+                <ul class="d3-list d3-list-food">
+                    <li><b>Zheng Ji Spare Ribs:</b> ซุปซี่โครงหมูตุ๋นยาจีน <a href="https://www.google.com/maps/search/?api=1&query=Zheng+Ji+Pork+Ribs" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Wang Ji Tempura:</b> เทมปุระ/ลูกชิ้นปลาทอด <a href="https://www.google.com/maps/search/?api=1&query=Wang+Ji+Tempura" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Ah Hua Fried Noodle:</b> ผัดหมี่แกงกะหรี่ในตำนาน <span class="hours-tag">🕒 10:00 - 06:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Ah+Hua+Fried+Noodle" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Nutritious Sandwich:</b> แซนวิชทอดไส้แน่น <span class="hours-tag">🕒 11:30 - 00:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Keelung+Nutritious+Sandwich" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Xing Ji Ding Bian Cuo:</b> ซุปแผ่นแป้งขอบหม้อ <a href="https://www.google.com/maps/search/?api=1&query=Xing+Ji+Ding+Bian+Cuo" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>One Bite Sausage:</b> ไส้กรอกคำเดียว <span class="hours-tag">🕒 11:00 - 23:30</span> <a href="https://www.google.com/maps/search/?api=1&query=One+Bite+Sausage+Keelung" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Lian Zhen:</b> ขนมเปี๊ยะและเผือกกวน <span class="hours-tag">🕒 08:00 - 21:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Lian+Zhen+Bakery+Keelung" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-line"></div>
+            <div class="path-arrow">⬇️ เปลี่ยนบรรยากาศจากทะเล สู่เมืองภูเขา...</div>
+        </div>
+
+        <div class="d3-card d3-card-mountain">
+            <h3><span class="emoji">🏮</span> STOP 2: ถนนคนเดินบนภูเขา (Jiufen Old Street) <span class="d3-location-tag">ช่วงเย็น - ค่ำ</span></h3>
+            
+            <div class="embed-map-container">
+                <iframe src="https://maps.google.com/maps?q=Jiufen+Old+Street&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+
+            <div class="d3-highlight-section">
+                <div class="d3-highlight-title">📸 จุดถ่ายรูปห้ามพลาด:</div>
+                <ul class="d3-list d3-list-photo">
+                    <li><b>A-Mei Tea House:</b> โรงน้ำชาโคมแดง <span class="hours-tag">🕒 08:30 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=A-Mei+Tea+House" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Hidden Spots:</b> ทางเดินหลังร้านน้ำชา</li>
+                    <li><b>Jinguashi View:</b> วิวภูเขาตัดกับท้องทะเล <a href="https://www.google.com/maps/search/?api=1&query=Jinguashi" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+            
+            <div class="d3-highlight-section">
+                <div class="d3-highlight-title">🥢 ของกินขึ้นชื่อจิ่วเฟิ่น:</div>
+                <p style="font-size: 0.9em; color: #64748b; margin-bottom: 10px;">🕒 ร้านส่วนใหญ่ปิดเร็ว: ~19:00 - 20:00</p>
+                <ul class="d3-list d3-list-food">
+                    <li><b>A Gan Yi Taro Balls:</b> บัวลอยเผือกหนึบ <span class="hours-tag">🕒 09:00 - 20:00</span> <a href="https://www.google.com/maps/search/?api=1&query=A+Gan+Yi+Taro+Balls" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>A-Zhu Peanut Ice Cream:</b> โรตีไอติมผักชี <span class="hours-tag">🕒 09:30 - 20:30</span> <a href="https://www.google.com/maps/search/?api=1&query=A-Zhu+Peanut+Ice+Cream" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Ah-Lan Glutinous Rice Cake:</b> ขนมกุยช่าย <span class="hours-tag">🕒 08:00 - 20:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Ah-Lan+Glutinous+Rice+Cake" target="_blank" class="map-link">📍 แผนที่</a></li>
+                    <li><b>Zhang Ji Traditional Fish Ball:</b> ซุปลูกชิ้นปลา <span class="hours-tag">🕒 10:00 - 19:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Zhang+Ji+Traditional+Fish+Ball" target="_blank" class="map-link">📍 แผนที่</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-line"></div>
+            <div class="path-arrow">⬇️ วางแผนเดินทางกลับไทเป (สำคัญมาก!)...</div>
+        </div>
+
+        <div class="d3-card d3-card-mission">
+            <h3><span class="emoji">🚌</span> FINAL MISSION: แผนการกลับเข้าเมือง</h3>
+            
+            <div class="d3-mission-container">
+                <div class="d3-plan-box d3-plan-a">
+                    <h4>🟢 PLAN A: กลับสบาย (Early Bird)</h4>
+                    <p><b>⏰ เวลา:</b> ออกจากจิ่วเฟิ่น <u>ก่อน 19:30 น.</u></p>
+                    <p><b>💡 วิธี:</b> เพื่อให้ทันรถเมล์สายตรงเข้าไทเป (สาย 965 / สาย 1062)</p>
+                </div>
+                
+                <div class="d3-plan-box d3-plan-b">
+                    <h4>🟠 PLAN B: กลับดึก (Night Owl)</h4>
+                    <p><b>⏰ เวลา:</b> หากอยู่ถึง 20:30 - 21:00 น.</p>
+                    <p><b>💡 วิธี:</b> อย้ารอสายตรง! ให้นั่งรถเมล์ลงมาที่ <b>Ruifang Station</b> แล้วต่อรถไฟ TRA กลับไทเป</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="day4" class="day-wrapper">
+    <div class="day4-header">
+        <h1>🇹🇼 TAIPEI TRIP 2026: DAY 4</h1>
+        <h2>🚉 Central Hub & Departure (เก็บตก & เดินทางกลับ)</h2>
+        <div class="day4-info">
+            <span>🗓️ 2 กุมภาพันธ์ 2026 (Monday)</span>
+        </div>
+    </div>
+
+    <div class="day4-content">
+        <div class="d4-card d4-card-food">
+            <h3><span class="emoji">🌅</span> STOP 1: มื้อเช้าส่งท้าย (Last Bites)</h3>
+            <span class="d4-location-tag">📍 Location: Zhongzheng District</span>
+            <p class="d4-card-intro">เติมพลังมื้อสุดท้ายก่อนกลับ:</p>
+            <ul class="d4-list d4-list-food">
+                <li><strong>Fu Hang Soy Milk:</strong> น้ำเต้าหู้เค็ม <span class="hours-tag">🕒 05:30 - 12:30 (ปิดจันทร์*)</span> <span style="font-size:0.8em; color:red;">*ตรวจสอบวันหยุดอีกครั้ง</span> <a href="https://www.google.com/maps/search/?api=1&query=Fu+Hang+Soy+Milk" target="_blank" class="map-link">📍 แผนที่</a></li>
+                <li><strong>Jinfeng Braised Pork Rice:</strong> ข้าวหน้าหมูพะโล้ <span class="hours-tag">🕒 08:30 - 01:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Jinfeng+Braised+Pork+Rice" target="_blank" class="map-link">📍 แผนที่</a></li>
+                <li style="background-color: #fef3c7; padding: 2px 5px; border-radius: 4px;"><strong>⭐ Liu Shan Dong Beef Noodles:</strong> ก๋วยเตี๋ยวเนื้อตุ๋น (ร้านลับมิชลิน) <span class="hours-tag">🕒 08:00 - 20:00 (ปิดอาทิตย์)</span> <a href="https://www.google.com/maps/search/?api=1&query=Liu+Shan+Dong+Beef+Noodles" target="_blank" class="map-link">📍 แผนที่จริง</a></li>
+                <li><strong>Carrispy Donuts:</strong> โดนัทนมสดทอดกรอบ <span class="hours-tag">🕒 11:00 - 19:15</span> <a href="https://www.google.com/maps/search/?api=1&query=Carrispy+Donuts" target="_blank" class="map-link">📍 แผนที่</a></li>
+            </ul>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-line"></div>
+            <div class="path-arrow">⬇️ ใช้เวลาที่เหลือช้อปปิ้งของฝาก...</div>
+        </div>
+
+        <div class="d4-card d4-card-shop">
+            <h3><span class="emoji">🛍️</span> STOP 2: ช้อปปิ้งนาทีสุดท้าย</h3>
+            <span class="d4-location-tag">📍 Location: Taipei Main Station Area</span>
+            
+            <div class="embed-map-container">
+                <iframe src="https://maps.google.com/maps?q=Taipei+Main+Station&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+
+            <ul class="d4-list d4-list-shop">
+                <li style="background-color: #fffbeb; border: 2px dashed #f59e0b; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
+                    <div style="font-weight: 800; font-size: 1.1em; color: #b45309;">
+                        🌟 Luchinshu (盧琴樹) - ขนมปังตังเม & บิสกิตชีส
+                    </div>
+                    <div style="font-size: 0.9em; margin-top: 5px;">
+                        👉 <b>Breeze Taipei Station ชั้น 2:</b> 10:00-22:00 <a href="https://www.google.com/maps/search/?api=1&query=Luchinshu+Breeze+Taipei+Station" target="_blank" class="map-link">📍 กดดูแผนที่</a><br>
+                        👉 <b>Eslite Underground (B1):</b> 10:30-22:00 <a href="https://www.google.com/maps/search/?api=1&query=Luchinshu+Taipei+Main+Station+Underground" target="_blank" class="map-link">📍 กดดูแผนที่</a>
+                    </div>
+                </li>
+
+                <li><strong>PX Mart (Quan Lian):</strong> ซูเปอร์มาร์เก็ตท้องถิ่น <span class="hours-tag">🕒 08:00 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=PX+Mart+Zhongzheng" target="_blank" class="map-link">📍 แผนที่</a></li>
+                <li><strong>Cosmed Drugstore:</strong> เครื่องสำอาง <span class="hours-tag">🕒 10:00 - 23:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Cosmed+Taipei+Main+Station" target="_blank" class="map-link">📍 แผนที่</a></li>
+                <li><strong>Kuang Nan:</strong> ห้างขายส่งเครื่องเขียน <span class="hours-tag">🕒 10:00 - 22:00</span> <a href="https://www.google.com/maps/search/?api=1&query=Kuang+Nan+Fashion+Shop+Taipei" target="_blank" class="map-link">📍 แผนที่</a></li>
+                <li><strong>Taipei City Mall (Y Street):</strong> กาชาปอง ของเล่น <span class="hours-tag">🕒 11:00 - 21:30</span> <a href="https://www.google.com/maps/search/?api=1&query=Taipei+City+Mall+Y+Street" target="_blank" class="map-link">📍 แผนที่</a></li>
+            </ul>
+        </div>
+
+        <div class="path-connector">
+            <div class="path-line"></div>
+            <div class="path-arrow">⬇️ ได้เวลาบอกลาไทเป... มุ่งหน้าสนามบิน</div>
+        </div>
+
+        <div class="d4-card d4-card-depart">
+            <h3><span class="emoji">✈️</span> FINAL STOP: เดินทางกลับ (Back to BKK)</h3>
+            <span class="d4-location-tag">📍 Destination: Taoyuan International Airport (TPE)</span>
+            
+            <div style="margin-top: 20px;">
+                <div class="d4-timeline-item">
+                    <div class="d4-timeline-time">Heading to Airport</div>
+                    <div class="d4-timeline-content">
+                        <div class="d4-timeline-title">ออกเดินทางจาก Main Station</div>
+                        <span>มุ่งหน้าสู่สนามบินเถาหยวน (เผื่อเวลาเดินทางประมาณ 1 ชม.)</span>
+                    </div>
+                </div>
+                <div class="d4-timeline-item">
+                    <div class="d4-timeline-time">11:30 น.</div>
+                    <div class="d4-timeline-content">
+                        <div class="d4-timeline-title">Arrive Airport</div>
+                        <span>Check-in, โหลดกระเป๋า, ผ่าน ตม.</span>
+                    </div>
+                </div>
+                <div class="d4-timeline-item" style="border:none;">
+                    <div class="d4-timeline-time" style="color: #dc2626;">13:50 น.</div>
+                    <div class="d4-timeline-content">
+                        <div class="d4-timeline-title" style="color: #dc2626;">Flight Departure 🛫</div>
+                        <span>เหินฟ้ากลับสู่กรุงเทพฯ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; padding: 25px; background-color: #f1f5f9; color: #64748b; font-weight: 700;">
+        👋 Have a safe flight! เดินทางปลอดภัยครับ 🇹🇼
+    </div>
+</div>
+
+</body>
+</html>
